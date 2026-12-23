@@ -1,32 +1,28 @@
 # FormThreads
 
-> *What if filling out a form felt like a Gmail thread instead of a 2004 tax audit?*
-
 **Live:** [form-threads.vercel.app](https://form-threads.vercel.app)
 
-FormThreads reimagines static forms and Q&A evaluations as **real-time conversational threads** with role-based access control for participants and admins. Battle-tested in the wild on **~100 applicants** during the PIEDS (BITS Pilani) recruitment test.
-
----
+FormThreads turns static forms and Q&A rounds into Gmail-style conversational threads, with separate views for participants and admins. We used it for ~100 applicants during the PIEDS (BITS Pilani) recruitment test.
 
 ## Features
 
-- **Conversational Thread UI** — Clean Gmail-inspired inbox & thread view for answering prompts and following up cleanly.
-- **Team & Role-Based Access** — Per-team access keys (`TeamLogin`), dedicated participant vs. admin views (`AdminTeamManager`), and PostgreSQL Row-Level Security (RLS).
-- **Live Question & Message Sync** — Supabase-backed `team_questions` (tracking `draft`, `pending`, and `completed` states) and real-time `messages` threads.
-- **One-Click Admin Exports** — Export team submissions and message logs straight to CSV for grading and review.
+- **Thread-Based Inbox UI**: Answer prompts and follow up in a clean conversation view instead of filling out a wall of textboxes.
+- **Team Access & Roles**: Per-team access keys (`TeamLogin`), admin management (`AdminTeamManager`), and PostgreSQL Row-Level Security (RLS).
+- **Live Sync**: Supabase-backed `team_questions` (`draft`, `pending`, `completed`) and real-time `messages` threads.
+- **CSV Export**: Export team responses and threads straight to CSV for review.
 
 ## Tech Stack
 
-- **Frontend:** React 18, TypeScript, Tailwind CSS
-- **Backend & Database:** Supabase (PostgreSQL, Row-Level Security, Realtime subscriptions)
-- **Schema & Seeds:** SQL migrations included (`migration.sql`, `add_teams.sql`, `seed.sql`)
+- React 18, TypeScript, Tailwind CSS
+- Supabase (PostgreSQL, Row-Level Security, Realtime)
+- SQL migrations in `migration.sql`, `add_teams.sql`, and `seed.sql`
 
-## Getting Started
+## Running Locally
 
 ```bash
 npm install
-# Configure your Supabase URL & anon key in .env
+# set your Supabase URL and anon key in .env
 npm start
 ```
 
-Apply `migration.sql` and `add_teams.sql` to your Supabase project to spin up the tables and RLS policies.
+Run `migration.sql` and `add_teams.sql` in your Supabase SQL editor to set up the schema and RLS policies.
